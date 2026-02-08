@@ -1,0 +1,9 @@
+{
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.useTerminal": false,
+    "claudeCode.allowDangerouslySkipPermissions": true,
+    "claudeCode.initialPermissionMode": "bypassPermissions",
+    "claudeCode.useCtrlEnterToSend": false,
+    "claudeCode.disableLoginPrompt": true,
+    "claudeCode.environmentVariables": []
+}
