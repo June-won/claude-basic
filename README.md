@@ -1,36 +1,69 @@
 # Claude Code All-in-One Setup
 
 새 컴퓨터에서 **Claude Code + SuperClaude + MCP + VSCode** 전체 환경을 한 번에 설정합니다.
+Mac / Windows 모두 지원.
 
 ## 새 컴퓨터에서 설치
 
+### Mac / Linux
 ```bash
-git clone https://github.com/YOUR_USERNAME/claude-setup.git
+git clone https://github.com/June-won/claude-setup.git
 cd claude-setup
 ./setup.sh install
+```
+
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/June-won/claude-setup.git
+cd claude-setup
+.\setup.ps1 install
 ```
 
 ## 설정 변경 후 업데이트
 
 MCP 추가하거나, 설정 바꾸거나, 새로운 도구 설치했을 때:
 
+### Mac / Linux
 ```bash
 cd claude-setup
 ./setup.sh export
 git add -A && git commit -m "update settings" && git push
 ```
 
+### Windows (PowerShell)
+```powershell
+cd claude-setup
+.\setup.ps1 export
+git add -A; git commit -m "update settings"; git push
+```
+
+## 다른 컴퓨터에서 동기화
+
+```bash
+cd claude-setup
+git pull
+./setup.sh install    # Mac/Linux
+.\setup.ps1 install   # Windows
+```
+
 ## 자동으로 관리되는 항목
 
 | # | 항목 | 설명 |
 |---|------|------|
-| 1 | **Node.js / npm** | 없으면 Homebrew로 자동 설치 |
-| 2 | **Claude Code** | `npm install -g @anthropic-ai/claude-code` |
-| 3 | **Bypass Permissions** | 모든 도구 자동 승인 |
-| 4 | **MCP 서버** | context7, playwright, supabase, firebase, github, vercel |
-| 5 | **VSCode 설정** | Enter 키 동작, bypass 모드 등 Claude 관련 설정 |
-| 6 | **uv + SuperClaude** | `/sc:` 커맨드 31개 |
+| 1 | **Node.js / npm** | 없으면 자동 설치 (Mac: Homebrew, Win: winget) |
+| 2 | **Claude Code** | `npm install -g @anthropic-ai/claude-code` + 버전 비교 업데이트 |
+| 3 | **Permissions** | bypass 모드 또는 개별 권한 (병합 방식) |
+| 4 | **MCP 서버** | 기존 서버 유지 + 새 서버 추가 (병합) |
+| 5 | **VSCode 설정** | Claude 관련 설정만 병합 |
+| 6 | **uv + SuperClaude** | `/sc:` 커맨드 |
 | 7 | **환경변수** | GitHub 토큰 (대화형 입력) |
+
+## 핵심: 병합 방식
+
+install 시 **기존 설정을 덮어쓰지 않고 병합**합니다:
+- **MCP 서버**: 기존 서버 유지 + 레포에만 있는 서버 추가
+- **Permissions**: 기존 허용 목록 유지 + 레포 설정 추가
+- **VSCode**: Claude 관련 설정만 업데이트
 
 ## 유일하게 수동으로 해야 하는 것
 
@@ -38,17 +71,23 @@ git add -A && git commit -m "update settings" && git push
 
 ```bash
 # 토큰 발급: https://github.com/settings/tokens
-# setup.sh install 실행 시 대화형으로 입력하거나, 직접:
+# install 실행 시 대화형으로 입력하거나, 직접:
+
+# Mac:
 echo 'export GITHUB_PERSONAL_ACCESS_TOKEN="ghp_xxx"' >> ~/.zshrc
+
+# Windows (PowerShell):
+[System.Environment]::SetEnvironmentVariable("GITHUB_PERSONAL_ACCESS_TOKEN", "ghp_xxx", "User")
 ```
 
 ## 파일 구조
 
 ```
 claude-setup/
-├── setup.sh                      # install / export 듀얼 스크립트
+├── setup.sh                      # Mac/Linux 설치 스크립트
+├── setup.ps1                     # Windows PowerShell 설치 스크립트
 ├── claude/
-│   ├── settings.json             # bypass permissions
+│   ├── settings.json             # permissions
 │   └── settings.local.json       # 추가 권한
 ├── claude.json                   # MCP 서버 설정
 ├── vscode/
@@ -64,14 +103,18 @@ claude-setup/
 설정 변경 (MCP 추가, 설정 수정 등)
         |
         v
-  ./setup.sh export    <-- 현재 상태 캡처
+  export (현재 상태 캡처)
+  Mac:  ./setup.sh export
+  Win:  .\setup.ps1 export
         |
         v
-  git commit && push   <-- 레포에 반영
+  git commit && push
         |
         v
-  다른 컴퓨터에서 pull  <-- 동기화
+  다른 컴퓨터에서 pull
         |
         v
-  ./setup.sh install   <-- 적용
+  install (병합 적용)
+  Mac:  ./setup.sh install
+  Win:  .\setup.ps1 install
 ```
