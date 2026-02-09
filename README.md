@@ -58,6 +58,21 @@ git pull
 | 6 | **uv + SuperClaude** | `/sc:` 커맨드 |
 | 7 | **환경변수** | GitHub 토큰 (대화형 입력) |
 
+## 주의: VSCode에서 bypass 모드 활성화
+
+`~/.claude/settings.json`에 `bypassPermissions`를 설정해도 **VSCode 확장에서는 별도 설정이 필요**합니다 (알려진 버그).
+이 스크립트가 자동으로 아래 VSCode 설정을 적용합니다:
+
+```json
+{
+    "claude.enableBypassPermissions": true,
+    "claudeCode.allowDangerouslySkipPermissions": true,
+    "claudeCode.initialPermissionMode": "bypassPermissions"
+}
+```
+
+만약 install 후에도 bypass가 안 되면 VSCode 설정(`Ctrl+,`)에서 `bypass` 검색 후 직접 체크하세요.
+
 ## 핵심: 병합 방식
 
 install 시 **기존 설정을 덮어쓰지 않고 병합**합니다:

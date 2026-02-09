@@ -1,4 +1,5 @@
 {
+    "claude.enableBypassPermissions": true,
     "claudeCode.preferredLocation": "panel",
     "claudeCode.useTerminal": false,
     "claudeCode.allowDangerouslySkipPermissions": true,
