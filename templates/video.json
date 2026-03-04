@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "shorts",
+      "name": "쇼츠 (9:16)",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "subtitle": {
+        "position": "bottom",
+        "fontSize": 48,
+        "fontFamily": "Noto Sans KR",
+        "color": "#FFFFFF",
+        "background": "rgba(0,0,0,0.6)"
+      }
+    },
+    {
+      "id": "longform",
+      "name": "롱폼 (16:9)",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "subtitle": {
+        "position": "bottom",
+        "fontSize": 36,
+        "fontFamily": "Noto Sans KR",
+        "color": "#FFFFFF",
+        "background": "rgba(0,0,0,0.5)"
+      }
+    }
+  ]
+}

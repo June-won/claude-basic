@@ -1,6 +1,15 @@
-# 백업 파일
-*.backup.*
-
-# OS
+node_modules/
+out/
+dist/
+release/
+.env
+.env.local
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
+*.log
+npm-debug.log*
+ffmpeg/

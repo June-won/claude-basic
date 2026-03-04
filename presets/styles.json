@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "styles": [
+    { "id": "realistic", "name": "실사풍", "prompt": "photorealistic, high quality photograph, detailed, natural lighting" },
+    { "id": "watercolor", "name": "수채화", "prompt": "watercolor painting style, soft colors, artistic, hand-painted look" },
+    { "id": "cartoon", "name": "카툰", "prompt": "cartoon style, bold outlines, vibrant colors, simple shapes" },
+    { "id": "stickman", "name": "AI 졸라맨", "prompt": "minimalist stick figure illustration, simple black lines on white background, cute doodle style" },
+    { "id": "anime", "name": "애니메이션", "prompt": "anime style illustration, vivid colors, cel-shaded, Japanese animation aesthetic" },
+    { "id": "cinematic", "name": "시네마틱", "prompt": "cinematic scene, dramatic lighting, film grain, widescreen composition, movie still" }
+  ]
+}
